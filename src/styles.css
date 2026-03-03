@@ -1,0 +1,351 @@
+:root{
+  --bg:#f3f5f9;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e6eaf2;
+
+  --nav:#0d1b3d;
+  --nav2:#0b1733;
+  --navText:#dbe6ff;
+
+  --primary:#2f6bff;
+
+  --delBg: rgba(239,68,68,.16);
+  --delText:#ef4444;
+  --insBg: rgba(34,197,94,.16);
+  --insText:#16a34a;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.shell{
+  min-height:100vh;
+  display:flex;
+}
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  background: linear-gradient(180deg, var(--nav), var(--nav2));
+  color: var(--navText);
+  padding:22px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+}
+.brandLogo{
+  width:36px; height:36px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(255,255,255,.10);
+}
+.brandName{
+  font-weight:800;
+  letter-spacing:.4px;
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:6px;
+}
+
+.icon{
+  font-size:18px;
+  margin-right:10px;
+  vertical-align:middle;
+}
+.navItem{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.navItem{
+  border:none;
+  background: rgba(255,255,255,.06);
+  color: var(--navText);
+  text-align:left;
+  padding:12px 12px;
+  border-radius:14px;
+  cursor:pointer;
+}
+.navItem:hover{ background: rgba(255,255,255,.10); }
+.navItem.active{
+  background: #ffffff;
+  color: #0b1733;
+  font-weight:800;
+}
+
+.userBar{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 10px;
+  border-radius:14px;
+  background: rgba(255,255,255,.06);
+}
+.userDot{
+  width:28px; height:28px;
+  border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(255,255,255,.14);
+  font-weight:800;
+}
+.userName{ font-size:13px; opacity:.9; }
+
+/* Main */
+.main{
+  flex:1;
+  padding:18px 22px;
+  min-width:0;
+}
+
+.topRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:14px;
+}
+
+.leftTop{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.select{
+  border:1px solid var(--border);
+  background: #fff;
+  padding:10px 12px;
+  border-radius:10px;
+  outline:none;
+}
+
+.check{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color: var(--muted);
+  font-size:13px;
+}
+
+.ghostBtn{
+  border:none;
+  background: #8b8f98;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.plus{
+  width:22px; height:22px;
+  border-radius:999px;
+  background: rgba(255,255,255,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Editors */
+.editorRow{
+  display:grid;
+  grid-template-columns: 1fr 56px 1fr;
+  gap:16px;
+  align-items:stretch;
+}
+
+.panel{
+  background: #eef2f8;
+  border-radius:10px;
+  padding:14px;
+  border:1px solid #e7ecf5;
+  min-height:360px;
+}
+
+.ta{
+  width:100%;
+  height:100%;
+  min-height:330px;
+  resize:none;
+  border:none;
+  outline:none;
+  background: transparent;
+  font-size:16px;
+  line-height:1.7;
+  color:#111827;
+}
+
+.swap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#64748b;
+  font-size:28px;
+  user-select:none;
+}
+
+.centerBtnRow{
+  display:flex;
+  justify-content:center;
+  margin:18px 0 14px;
+}
+
+.primary{
+  border:none;
+  background: var(--primary);
+  color:#fff;
+  padding:12px 28px;
+  border-radius:10px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow: 0 10px 18px rgba(47,107,255,.25);
+}
+.primary:hover{ filter:brightness(1.05); }
+
+/* Results */
+.resultWrap{
+  background: transparent;
+}
+
+.resultHeader{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.resultTitle{
+  font-weight:900;
+  font-size:16px;
+}
+
+.badges{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.badge{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:999px;
+  padding:8px 10px;
+  font-size:13px;
+  color:#334155;
+}
+
+.delBadge{ background: var(--delBg); border-color: rgba(239,68,68,.25); color: var(--delText); }
+.insBadge{ background: var(--insBg); border-color: rgba(34,197,94,.25); color: var(--insText); }
+
+.resultGrid{
+  display:grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap:14px;
+}
+
+.resultCard{
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.cardHead{
+  background:#f6f8fc;
+  padding:12px 12px;
+  font-weight:900;
+  border-bottom:1px solid var(--border);
+}
+
+.cardBody{
+  padding:12px;
+}
+
+.legend{
+  display:flex;
+  gap:12px;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:10px;
+}
+.lg{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.chip{
+  width:14px;
+  height:10px;
+  border-radius:999px;
+  display:inline-block;
+}
+.delChip{ background: var(--delBg); border:1px solid rgba(239,68,68,.25); }
+.insChip{ background: var(--insBg); border:1px solid rgba(34,197,94,.25); }
+
+.visualDiff{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.8;
+  font-size:14px;
+}
+
+.del{
+  background: var(--delBg);
+  color: var(--delText);
+  border-radius:8px;
+  padding:2px 4px;
+  text-decoration: line-through;
+}
+.ins{
+  background: var(--insBg);
+  color: var(--insText);
+  border-radius:8px;
+  padding:2px 4px;
+}
+
+.empty{
+  color: var(--muted);
+  font-size:13px;
+}
+
+/* Responsive */
+@media (max-width: 1100px){
+  .resultGrid{ grid-template-columns: 1fr; }
+  .editorRow{ grid-template-columns: 1fr; }
+  .swap{ display:none; }
+  .panel{ min-height:260px; }
+  .ta{ min-height:230px; }
+}
+
+@media (max-width: 900px){
+  .sidebar{ width:220px; }
+}
+@media (max-width: 760px){
+  .shell{ flex-direction:column; }
+  .sidebar{ width:100%; }
+}
